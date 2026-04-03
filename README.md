@@ -27,7 +27,7 @@
 </p>
 
 > [!IMPORTANT]
-> **Rust port is now in progress** on the [`dev/rust`](https://github.com/instructkr/claw-code/tree/dev/rust) branch and is expected to be merged into main today. The Rust implementation aims to deliver a faster, memory-safe harness runtime. Stay tuned — this will be the definitive version of the project.
+> The Rust parity workspace is now tracked directly in this repository under [`rust/`](rust/). The older `dev/rust` note is stale: current parity work, mock-harness coverage, and roadmap updates are already landing on `main` here while the upstream repository migration continues.
 
 > If you find this work useful, consider [sponsoring @instructkr on GitHub](https://github.com/sponsors/instructkr) to support continued open-source harness engineering research.
 
@@ -65,25 +65,26 @@ I've been deeply interested in **harness engineering** — studying how agent sy
 
 ## Porting Status
 
-The main source tree is now Python-first.
+This repository currently carries two active implementation surfaces:
 
-- `src/` contains the active Python porting workspace
-- `tests/` verifies the current Python workspace
+- `src/` contains the earlier Python porting workspace
+- `tests/` verifies the Python workspace
+- `rust/` contains the current Rust parity workspace and mock parity harness
 - the exposed snapshot is no longer part of the tracked repository state
 
-The current Python workspace is not yet a complete one-to-one replacement for the original system, but the primary implementation surface is now Python.
+The Python tree remains useful for porting history and subsystem mapping, but the actively evolving parity surface on `main` now lives under `rust/`.
 
 ## Why this rewrite exists
 
 I originally studied the exposed codebase to understand its harness, tool wiring, and agent workflow. After spending more time with the legal and ethical questions—and after reading the essay linked below—I did not want the exposed snapshot itself to remain the main tracked source tree.
 
-This repository now focuses on Python porting work instead.
+This repository now focuses on clean-room parity work instead, with the earlier Python workspace preserved alongside the newer Rust parity workspace.
 
 ## Repository Layout
 
 ```text
 .
-├── src/                                # Python porting workspace
+├── src/                                # Earlier Python porting workspace
 │   ├── __init__.py
 │   ├── commands.py
 │   ├── main.py
@@ -93,6 +94,7 @@ This repository now focuses on Python porting work instead.
 │   ├── task.py
 │   └── tools.py
 ├── tests/                              # Python verification
+├── rust/                               # Active Rust parity workspace
 ├── assets/omx/                         # OmX workflow screenshots
 ├── 2026-03-09-is-legal-the-same-as-legitimate-ai-reimplementation-and-the-erosion-of-copyleft.md
 └── README.md
@@ -159,7 +161,7 @@ The restructuring and documentation work on this repository was AI-assisted and 
 
 - **`$team` mode:** used for coordinated parallel review and architectural feedback
 - **`$ralph` mode:** used for persistent execution, verification, and completion discipline
-- **Codex-driven workflow:** used to turn the main `src/` tree into a Python-first porting workspace
+- **Codex-driven workflow:** used to build the earlier Python `src/` porting workspace that now ships alongside the newer Rust parity workspace
 
 ### OmX workflow screenshots
 
